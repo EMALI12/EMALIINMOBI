@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - EMAlI Inmobiliaria</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; text-align: center; }
+        form { max-width: 600px; margin: auto; background: white; padding: 20px; border: 1px solid #ddd; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        #login { display: block; }
+        #adminForm { display: none; }
+    </style>
+    <script>
+        function checkPassword() {
+            const password = document.getElementById('password').value;
+            if (password === 'Emi2001') {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('adminForm').style.display = 'block';
+            } else {
+                alert('Contraseña incorrecta. Solo correos autorizados pueden acceder.');
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Panel de Administrador - EMAlI</h1>
+    <p>Solo para administradores autorizados. Ingresa la contraseña para continuar.</p>
+    
+    <div id="login">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button onclick="checkPassword()">Entrar</button>
+    </div>
+    
+    <form id="adminForm" action="https://formspree.io/f/xxxxxxxx" method="POST" enctype="multipart/form-data">  <!-- Reemplaza 'xxxxxxxx' con tu endpoint de Formspree -->
+        <h2>Subir Nueva Propiedad</h2>
+        <input type="text" name="titulo" placeholder="Título de la Propiedad (e.g., Casa Moderna)" required>
+        <textarea name="descripcion" placeholder="Descripción (e.g., Hermosa casa con jardín)" required></textarea>
+        <input type="number" name="precio" placeholder="Precio (e.g., 250000)" required>
+        <input type="number" name="habitaciones" placeholder="Número de Habitaciones" required>
+        <input type="number" name="banos" placeholder="Número de Baños" required>
+        <input type="text" name="ubicacion" placeholder="Ubicación (e.g., Ciudad, País)" required>
+        <input type="file" name="imagen" accept="image/*" required>
+        <button type="submit">Enviar Propiedad</button>
+    </form>
+    
+    <p>Una vez enviada, revisa tu email (emiliano42@live.com.mx) y agrega la propiedad manualmente al sitio principal.</p>
+</body>
+</html>
